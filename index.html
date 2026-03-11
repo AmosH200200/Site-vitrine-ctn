@@ -1,0 +1,1871 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CTN — China Trade Network</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script>
+      emailjs.init("ylG83htn62ewfl4uB");
+    </script>
+
+    <style>
+      :root {
+        --blue: #1877f2;
+        --blue-dark: #0f5ecf;
+        --blue-light: #e8f1fd;
+        --blue-mid: #4096ff;
+        --orange: #f97316;
+        --orange-dark: #ea580c;
+        --orange-light: #fff0e6;
+        --white: #ffffff;
+        --bg: #f0f2f5;
+        --bg2: #f8f9fa;
+        --text: #1c1e21;
+        --text-sub: #606770;
+        --border: #e4e6eb;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background: var(--white);
+        color: var(--text);
+        overflow-x: hidden;
+      }
+
+      /* ── NAVBAR ── */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        height: 68px;
+        padding: 0 2rem;
+        background: rgba(255, 255, 255, 0.97);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        transition: box-shadow 0.3s;
+      }
+      nav.scrolled {
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 800;
+        font-size: 1.5rem;
+        color: var(--blue);
+        text-decoration: none;
+        letter-spacing: -0.5px;
+      }
+      .nav-logo-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: var(--blue);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 1rem;
+        font-weight: 800;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 0.2rem;
+        list-style: none;
+      }
+      .nav-links a {
+        color: var(--text-sub);
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 600;
+        padding: 8px 14px;
+        border-radius: 8px;
+        transition: all 0.2s;
+      }
+      .nav-links a:hover {
+        background: var(--blue-light);
+        color: var(--blue);
+      }
+
+      .nav-cta {
+        background: var(--blue);
+        color: #fff;
+        padding: 10px 22px;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 0.88rem;
+        text-decoration: none;
+        transition: all 0.2s;
+      }
+      .nav-cta:hover {
+        background: var(--blue-dark);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 16px rgba(24, 119, 242, 0.35);
+      }
+
+      .burger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        padding: 4px;
+      }
+      .burger span {
+        width: 22px;
+        height: 2px;
+        background: var(--text);
+        border-radius: 2px;
+        transition: all 0.3s;
+      }
+
+      .mobile-menu {
+        display: none;
+        position: fixed;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        z-index: 99;
+        padding: 1rem 1.5rem 1.5rem;
+        border-bottom: 2px solid var(--blue);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        flex-direction: column;
+        gap: 0.4rem;
+      }
+      .mobile-menu.open {
+        display: flex;
+      }
+      .mobile-menu a {
+        color: var(--text);
+        text-decoration: none;
+        font-size: 0.95rem;
+        font-weight: 600;
+        padding: 12px 14px;
+        border-radius: 8px;
+        transition: background 0.2s;
+      }
+      .mobile-menu a:hover {
+        background: var(--blue-light);
+        color: var(--blue);
+      }
+
+      /* ── HERO ── */
+      #hero {
+        min-height: 100vh;
+        background: var(--white);
+        display: flex;
+        align-items: center;
+        padding-top: 68px;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-bg-shape {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 55%;
+        height: 100%;
+        background: linear-gradient(135deg, var(--blue-light) 0%, #dbeafe 100%);
+        clip-path: polygon(12% 0, 100% 0, 100% 100%, 0% 100%);
+      }
+      .hero-bg-dots {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 55%;
+        height: 100%;
+        background-image: radial-gradient(
+          circle,
+          rgba(24, 119, 242, 0.12) 1.5px,
+          transparent 1.5px
+        );
+        background-size: 28px 28px;
+        clip-path: polygon(12% 0, 100% 0, 100% 100%, 0% 100%);
+      }
+      .hero-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 3rem 2rem;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+        position: relative;
+        z-index: 2;
+        width: 100%;
+      }
+      .hero-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--blue-light);
+        color: var(--blue);
+        padding: 6px 14px;
+        border-radius: 100px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+        margin-bottom: 1.5rem;
+        border: 1px solid rgba(24, 119, 242, 0.2);
+      }
+      .hero-eyebrow .dot {
+        width: 6px;
+        height: 6px;
+        background: var(--blue);
+        border-radius: 50%;
+        animation: blink 2s infinite;
+      }
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.3;
+        }
+      }
+
+      .hero-title {
+        font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+        font-weight: 800;
+        color: var(--text);
+        line-height: 1.1;
+        letter-spacing: -1.5px;
+        margin-bottom: 1.4rem;
+      }
+      .hero-title .blue {
+        color: var(--blue);
+      }
+      .hero-title .orange {
+        color: var(--orange);
+      }
+
+      .hero-desc {
+        font-size: 1.05rem;
+        color: var(--text-sub);
+        line-height: 1.75;
+        max-width: 460px;
+        margin-bottom: 2.5rem;
+      }
+
+      .hero-btns {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .btn-blue {
+        background: var(--blue);
+        color: #fff;
+        padding: 13px 28px;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 0.95rem;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.2s;
+        box-shadow: 0 4px 16px rgba(24, 119, 242, 0.3);
+      }
+      .btn-blue:hover {
+        background: var(--blue-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 24px rgba(24, 119, 242, 0.4);
+      }
+      .btn-outline {
+        color: var(--blue);
+        border: 2px solid var(--blue);
+        padding: 11px 24px;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 0.95rem;
+        text-decoration: none;
+        transition: all 0.2s;
+      }
+      .btn-outline:hover {
+        background: var(--blue-light);
+        transform: translateY(-2px);
+      }
+
+      .hero-stats {
+        display: flex;
+        gap: 2rem;
+        margin-top: 3rem;
+        padding-top: 2.5rem;
+        border-top: 1px solid var(--border);
+      }
+      .hero-stat-val {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: var(--blue);
+        line-height: 1;
+      }
+      .hero-stat-lbl {
+        font-size: 0.78rem;
+        color: var(--text-sub);
+        margin-top: 3px;
+        font-weight: 500;
+      }
+
+      /* Hero card */
+      .hero-card {
+        background: #fff;
+        border-radius: 20px;
+        box-shadow:
+          0 8px 48px rgba(0, 0, 0, 0.1),
+          0 0 0 1px rgba(0, 0, 0, 0.04);
+        padding: 2rem;
+        max-width: 360px;
+        width: 100%;
+        margin-left: auto;
+      }
+      .hero-card-title {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--text-sub);
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        margin-bottom: 1.5rem;
+      }
+      .hc-step {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.9rem;
+        border-radius: 12px;
+        margin-bottom: 0.5rem;
+        transition: background 0.2s;
+        animation: fadeUp 0.5s ease forwards;
+        opacity: 0;
+      }
+      .hc-step:nth-child(2) {
+        animation-delay: 0.15s;
+      }
+      .hc-step:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      .hc-step:nth-child(4) {
+        animation-delay: 0.45s;
+      }
+      .hc-step:nth-child(5) {
+        animation-delay: 0.6s;
+      }
+      .hc-step:hover {
+        background: var(--bg);
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .hc-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: var(--blue-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        flex-shrink: 0;
+      }
+      .hc-label {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+      .hc-sub {
+        font-size: 0.75rem;
+        color: var(--text-sub);
+        margin-top: 1px;
+      }
+      .hc-badge {
+        margin-top: 1.5rem;
+        padding: 1rem;
+        background: linear-gradient(
+          135deg,
+          var(--blue) 0%,
+          var(--blue-mid) 100%
+        );
+        border-radius: 12px;
+        text-align: center;
+      }
+      .hc-badge-text {
+        color: #fff;
+        font-size: 0.88rem;
+        font-weight: 700;
+      }
+      .hc-badge-sub {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.75rem;
+        margin-top: 3px;
+      }
+
+      /* ── SECTION COMMONS ── */
+      .sec {
+        padding: 5.5rem 2rem;
+      }
+      .sec-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .sec-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--blue);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 0.8rem;
+      }
+      .sec-label::before {
+        content: "";
+        width: 16px;
+        height: 3px;
+        background: var(--blue);
+        border-radius: 2px;
+      }
+      .sec-title {
+        font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+        font-weight: 800;
+        color: var(--text);
+        line-height: 1.2;
+        letter-spacing: -0.5px;
+      }
+      .sec-title .blue {
+        color: var(--blue);
+      }
+      .sec-title .orange {
+        color: var(--orange);
+      }
+      .sec-sub {
+        font-size: 1rem;
+        color: var(--text-sub);
+        line-height: 1.7;
+        max-width: 520px;
+        margin-top: 1rem;
+      }
+
+      /* ── APROPOS ── */
+      #apropos {
+        background: var(--bg);
+      }
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5rem;
+        align-items: center;
+      }
+      .about-visual {
+        background: var(--white);
+        border-radius: 24px;
+        padding: 2.5rem 2rem;
+        border: 1px solid var(--border);
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+      }
+      .av-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 1.5rem;
+      }
+      .av-header-icon {
+        font-size: 2rem;
+      }
+      .av-header-title {
+        font-size: 1.1rem;
+        font-weight: 800;
+        color: var(--text);
+      }
+      .av-header-sub {
+        font-size: 0.8rem;
+        color: var(--text-sub);
+      }
+      .route-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: var(--blue-light);
+        border-radius: 14px;
+        padding: 1.2rem 1.5rem;
+        margin-bottom: 1.5rem;
+        border: 1px solid rgba(24, 119, 242, 0.15);
+      }
+      .route-city {
+        text-align: center;
+      }
+      .route-city-name {
+        font-size: 0.88rem;
+        font-weight: 800;
+        color: var(--blue);
+      }
+      .route-city-flag {
+        font-size: 1.4rem;
+        display: block;
+        margin-bottom: 3px;
+      }
+      .route-arrow {
+        color: var(--blue);
+        font-size: 1.2rem;
+        font-weight: 700;
+      }
+      .countries-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-top: 0.5rem;
+      }
+      .country-pill {
+        background: var(--white);
+        border: 1px solid var(--border);
+        color: var(--text);
+        padding: 5px 12px;
+        border-radius: 100px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        transition: all 0.2s;
+        cursor: default;
+      }
+      .country-pill:hover {
+        border-color: var(--blue);
+        color: var(--blue);
+        background: var(--blue-light);
+      }
+      .about-values {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.8rem;
+        margin-top: 2rem;
+      }
+      .av-card {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1rem 1.2rem;
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+      .av-card:hover {
+        border-color: var(--blue);
+        box-shadow: 0 4px 16px rgba(24, 119, 242, 0.1);
+      }
+      .av-card-icon {
+        font-size: 1.3rem;
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+      .av-card-title {
+        font-size: 0.87rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+      .av-card-sub {
+        font-size: 0.75rem;
+        color: var(--text-sub);
+        margin-top: 1px;
+      }
+
+      /* ── SERVICES ── */
+      #services {
+        background: var(--white);
+      }
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.2rem;
+        margin-top: 2.5rem;
+      }
+      .svc-card {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 1.8rem;
+        transition: all 0.3s;
+      }
+      .svc-card:hover {
+        border-color: var(--blue);
+        box-shadow: 0 8px 32px rgba(24, 119, 242, 0.1);
+        transform: translateY(-4px);
+      }
+      .svc-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        background: var(--blue-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+        margin-bottom: 1.3rem;
+      }
+      .svc-title {
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 0.5rem;
+      }
+      .svc-desc {
+        font-size: 0.86rem;
+        color: var(--text-sub);
+        line-height: 1.65;
+      }
+      .svc-pill {
+        display: inline-block;
+        margin-top: 1.1rem;
+        background: var(--blue-light);
+        color: var(--blue);
+        padding: 4px 12px;
+        border-radius: 100px;
+        font-size: 0.73rem;
+        font-weight: 700;
+      }
+
+      /* ── PROCESS ── */
+      #process {
+        background: var(--blue);
+        padding: 5.5rem 2rem;
+      }
+      .process-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .process-inner .sec-label {
+        color: rgba(255, 255, 255, 0.7);
+      }
+      .process-inner .sec-label::before {
+        background: rgba(255, 255, 255, 0.5);
+      }
+      .process-inner .sec-title {
+        color: #fff;
+      }
+      .process-inner .sec-sub {
+        color: rgba(255, 255, 255, 0.65);
+      }
+      .process-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+        margin-top: 3rem;
+        position: relative;
+      }
+      .process-grid::after {
+        content: "";
+        position: absolute;
+        top: 26px;
+        left: calc(12.5% + 24px);
+        right: calc(12.5% + 24px);
+        height: 2px;
+        background: rgba(255, 255, 255, 0.2);
+      }
+      .proc-step {
+        text-align: center;
+        position: relative;
+      }
+      .proc-num {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.15);
+        border: 2px solid rgba(255, 255, 255, 0.4);
+        color: #fff;
+        font-size: 1.1rem;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.2rem;
+        position: relative;
+        z-index: 1;
+        transition: all 0.3s;
+      }
+      .proc-step:hover .proc-num {
+        background: var(--orange);
+        border-color: var(--orange);
+        box-shadow: 0 0 0 6px rgba(249, 115, 22, 0.25);
+      }
+      .proc-title {
+        font-size: 0.97rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 0.5rem;
+      }
+      .proc-desc {
+        font-size: 0.82rem;
+        color: rgba(255, 255, 255, 0.6);
+        line-height: 1.6;
+      }
+
+      /* ── PRODUITS ── */
+      #produits {
+        background: var(--bg);
+      }
+      .cats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin: 1.5rem 0 2rem;
+      }
+      .cat-btn {
+        padding: 8px 18px;
+        border-radius: 100px;
+        font-size: 0.84rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        border: none;
+        font-family: "Plus Jakarta Sans", sans-serif;
+      }
+      .cat-btn.active {
+        background: var(--blue);
+        color: #fff;
+        box-shadow: 0 3px 12px rgba(24, 119, 242, 0.3);
+      }
+      .cat-btn:not(.active) {
+        background: var(--white);
+        color: var(--text-sub);
+        border: 1px solid var(--border);
+      }
+      .cat-btn:not(.active):hover {
+        border-color: var(--blue);
+        color: var(--blue);
+        background: var(--blue-light);
+      }
+      .products-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+      }
+      .prod-card {
+        background: var(--white);
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        transition: all 0.3s;
+        cursor: pointer;
+      }
+      .prod-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 32px rgba(0, 0, 0, 0.08);
+        border-color: rgba(24, 119, 242, 0.2);
+      }
+      .prod-img {
+        height: 130px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        background: var(--blue-light);
+      }
+      .prod-body {
+        padding: 1rem;
+      }
+      .prod-name {
+        font-size: 0.86rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 6px;
+      }
+      .prod-tag {
+        display: inline-block;
+        background: var(--orange-light);
+        color: var(--orange-dark);
+        padding: 3px 10px;
+        border-radius: 6px;
+        font-size: 0.71rem;
+        font-weight: 700;
+      }
+
+      /* ── AVANTAGES ── */
+      #avantages {
+        background: var(--white);
+      }
+      .av-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-top: 2.5rem;
+      }
+      .av-item {
+        display: flex;
+        gap: 1.1rem;
+        padding: 1.5rem;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        background: var(--bg2);
+        transition: all 0.3s;
+      }
+      .av-item:hover {
+        border-color: var(--blue);
+        background: #fff;
+        box-shadow: 0 6px 24px rgba(24, 119, 242, 0.08);
+      }
+      .av-item-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        flex-shrink: 0;
+        background: var(--orange-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+      }
+      .av-item-title {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 0.4rem;
+      }
+      .av-item-desc {
+        font-size: 0.84rem;
+        color: var(--text-sub);
+        line-height: 1.65;
+      }
+
+      /* ── CONTACT ── */
+      #contact {
+        background: var(--bg);
+        padding: 5.5rem 2rem;
+      }
+      .contact-grid {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1.3fr;
+        gap: 4rem;
+        align-items: start;
+      }
+      .contact-infos {
+        display: flex;
+        flex-direction: column;
+        gap: 0.9rem;
+        margin-top: 2rem;
+      }
+      .ci {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        background: var(--white);
+        padding: 1.1rem 1.4rem;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        transition: border-color 0.2s;
+      }
+      .ci:hover {
+        border-color: var(--blue);
+      }
+      .ci-ic {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        flex-shrink: 0;
+        background: var(--blue);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+      }
+      .ci-lbl {
+        font-size: 0.72rem;
+        color: var(--text-sub);
+        font-weight: 600;
+        margin-bottom: 2px;
+      }
+      .ci-val {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .contact-form {
+        background: var(--white);
+        border-radius: 20px;
+        border: 1px solid var(--border);
+        padding: 2.5rem;
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.05);
+      }
+      .cf-title {
+        font-size: 1.2rem;
+        font-weight: 800;
+        color: var(--text);
+        margin-bottom: 1.8rem;
+      }
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+      .fg {
+        margin-bottom: 1.1rem;
+      }
+      .fg label {
+        display: block;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--text-sub);
+        margin-bottom: 6px;
+      }
+      .fg input,
+      .fg select,
+      .fg textarea {
+        width: 100%;
+        background: var(--bg);
+        border: 1.5px solid var(--border);
+        border-radius: 10px;
+        padding: 10px 14px;
+        color: var(--text);
+        font-size: 0.9rem;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        outline: none;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+      .fg input::placeholder,
+      .fg textarea::placeholder {
+        color: #adb5bd;
+      }
+      .fg input:focus,
+      .fg select:focus,
+      .fg textarea:focus {
+        border-color: var(--blue);
+        box-shadow: 0 0 0 3px rgba(24, 119, 242, 0.12);
+        background: #fff;
+      }
+      .fg textarea {
+        resize: vertical;
+        min-height: 110px;
+      }
+      .btn-send {
+        width: 100%;
+        background: var(--blue);
+        color: #fff;
+        padding: 13px;
+        border: none;
+        border-radius: 10px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 0.95rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      .btn-send:hover {
+        background: var(--blue-dark);
+        transform: translateY(-1px);
+        box-shadow: 0 6px 20px rgba(24, 119, 242, 0.35);
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        background: var(--text);
+        padding: 2rem;
+      }
+      .footer-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .footer-logo {
+        font-size: 1.2rem;
+        font-weight: 800;
+        color: #fff;
+      }
+      .footer-logo span {
+        color: var(--blue);
+      }
+      .footer-copy {
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 0.8rem;
+        margin-top: 3px;
+      }
+      .footer-slogan {
+        color: var(--orange);
+        font-weight: 700;
+        font-size: 0.88rem;
+      }
+      .footer-links {
+        display: flex;
+        gap: 1.2rem;
+      }
+      .footer-links a {
+        color: rgba(255, 255, 255, 0.45);
+        font-size: 0.8rem;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.2s;
+      }
+      .footer-links a:hover {
+        color: #fff;
+      }
+
+      /* ── TOAST ── */
+      #toast {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        z-index: 999;
+        background: #22c55e;
+        color: #fff;
+        padding: 1rem 1.4rem;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 0.88rem;
+        transform: translateY(100px);
+        opacity: 0;
+        transition: all 0.4s;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.15);
+      }
+      #toast.show {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      /* ── RESPONSIVE ── */
+      @media (max-width: 1024px) {
+        .services-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .products-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .process-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .process-grid::after {
+          display: none;
+        }
+      }
+      @media (max-width: 768px) {
+        .nav-links,
+        .nav-cta {
+          display: none;
+        }
+        .burger {
+          display: flex;
+        }
+        .hero-content {
+          grid-template-columns: 1fr;
+          gap: 2.5rem;
+          padding-top: 2rem;
+        }
+        .hero-bg-shape,
+        .hero-bg-dots {
+          display: none;
+        }
+        .hero-card {
+          display: none;
+        }
+        .hero-stats {
+          gap: 1.5rem;
+        }
+        .about-grid {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+        .services-grid {
+          grid-template-columns: 1fr;
+        }
+        .products-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .av-grid {
+          grid-template-columns: 1fr;
+        }
+        .contact-grid {
+          grid-template-columns: 1fr;
+          gap: 2.5rem;
+        }
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+        .about-values {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 480px) {
+        .hero-stats {
+          flex-direction: column;
+          gap: 1rem;
+        }
+        .about-values {
+          grid-template-columns: 1fr;
+        }
+        .process-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+
+
+        .prod-img {
+  width: 100%;        /* ou la taille fixe que tu as déjà */
+  height: 160px;      /* adapte selon ton design */
+  overflow: hidden;
+}
+
+.prod-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;    /* remplit le cadre en recadrant si besoin */
+  display: block;
+}
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav id="navbar">
+      <a href="#hero" class="nav-logo">
+        <div class="nav-logo-icon">C</div>
+        CTN
+      </a>
+      <ul class="nav-links">
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#produits">Produits</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="nav-cta">Demander un devis</a>
+      <div class="burger" id="burger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#apropos" onclick="toggleMenu()">À propos</a>
+      <a href="#services" onclick="toggleMenu()">Services</a>
+      <a href="#produits" onclick="toggleMenu()">Produits</a>
+      <a href="#contact" onclick="toggleMenu()">Contact</a>
+      <a
+        href="#contact"
+        onclick="toggleMenu()"
+        style="
+          background: var(--blue);
+          color: #fff;
+          font-weight: 700;
+          margin-top: 0.5rem;
+          text-align: center;
+        "
+        >Demander un devis →</a
+      >
+    </div>
+
+    <!-- HERO -->
+    <section id="hero">
+      <div class="hero-bg-shape"></div>
+      <div class="hero-bg-dots"></div>
+      <div class="hero-content">
+        <div>
+          <div class="hero-eyebrow">
+            <span class="dot"></span> Plateforme d'import Chine → Afrique
+          </div>
+          <h1 class="hero-title">
+            Importez depuis<br />
+            la <span class="blue">Chine</span> sans<br />
+            vous déplacer<span class="orange">.</span>
+          </h1>
+          <p class="hero-desc">
+            CTN gère tout votre processus d'achat depuis la Chine — recherche,
+            achat, contrôle qualité et livraison directe dans votre pays. Devis
+            gratuit sous 24h.
+          </p>
+          <div class="hero-btns">
+            <a href="#contact" class="btn-blue">
+              Obtenir un devis gratuit
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+              >
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a href="#services" class="btn-outline">Nos services</a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <div class="hero-stat-val">24h</div>
+              <div class="hero-stat-lbl">Délai de devis</div>
+            </div>
+            <div>
+              <div class="hero-stat-val">7+</div>
+              <div class="hero-stat-lbl">Pays desservis</div>
+            </div>
+            <div>
+              <div class="hero-stat-val">100%</div>
+              <div class="hero-stat-lbl">Sécurisé</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-card-title">Comment ça marche</div>
+          <div class="hc-step">
+            <div class="hc-icon">🛍️</div>
+            <div>
+              <div class="hc-label">Indiquez votre produit</div>
+              <div class="hc-sub">Nom, quantité, spécifications</div>
+            </div>
+          </div>
+          <div class="hc-step">
+            <div class="hc-icon">📋</div>
+            <div>
+              <div class="hc-label">Recevez un devis détaillé</div>
+              <div class="hc-sub">En moins de 24 heures</div>
+            </div>
+          </div>
+          <div class="hc-step">
+            <div class="hc-icon">💳</div>
+            <div>
+              <div class="hc-label">Effectuez le paiement</div>
+              <div class="hc-sub">Transaction sécurisée</div>
+            </div>
+          </div>
+          <div class="hc-step">
+            <div class="hc-icon">📦</div>
+            <div>
+              <div class="hc-label">Recevez votre commande</div>
+              <div class="hc-sub">Livraison directe chez vous</div>
+            </div>
+          </div>
+          <div class="hc-badge">
+            <div class="hc-badge-text">🇨🇳 La Chine à votre porte</div>
+            <div class="hc-badge-sub">Slogan officiel CTN</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- À PROPOS -->
+    <section id="apropos" class="sec">
+      <div class="sec-inner">
+        <div class="about-grid">
+          <div class="about-visual">
+            <div class="av-header">
+              <span class="av-header-icon">🌏</span>
+              <div>
+                <div class="av-header-title">Notre réseau</div>
+                <div class="av-header-sub">
+                  Chine → Afrique de l'Ouest & Centrale
+                </div>
+              </div>
+            </div>
+            <div class="route-bar">
+              <div class="route-city">
+                <span class="route-city-flag">🇨🇳</span>
+                <div class="route-city-name">Chine</div>
+              </div>
+              <div class="route-arrow">→ → →</div>
+              <div class="route-city">
+                <span class="route-city-flag">🌍</span>
+                <div class="route-city-name">Afrique</div>
+              </div>
+            </div>
+            <div
+              style="
+                font-size: 0.78rem;
+                font-weight: 700;
+                color: var(--text-sub);
+                letter-spacing: 0.5px;
+                text-transform: uppercase;
+                margin-bottom: 10px;
+              "
+            >
+              Pays desservis
+            </div>
+            <div class="countries-wrap">
+              <span class="country-pill">🇧🇯 Bénin</span>
+              <span class="country-pill">🇳🇬 Nigeria</span>
+              <span class="country-pill">🇨🇮 Côte d'Ivoire</span>
+              <span class="country-pill">🇸🇳 Sénégal</span>
+              <span class="country-pill">🇹🇬 Togo</span>
+              <span class="country-pill">🇬🇭 Ghana</span>
+              <span class="country-pill">🇨🇲 Cameroun</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="sec-label">À propos de CTN</div>
+            <h2 class="sec-title">
+              Votre partenaire pour accéder<br />au
+              <span class="blue">marché chinois</span>
+            </h2>
+            <p
+              style="
+                color: var(--text-sub);
+                line-height: 1.75;
+                margin-top: 1.2rem;
+                font-size: 0.95rem;
+              "
+            >
+              <strong style="color: var(--text)"
+                >China Trade Network (CTN)</strong
+              >
+              est une plateforme de services d'achats internationaux qui permet
+              aux particuliers et aux entreprises d'acheter en Chine sans avoir
+              à se déplacer.
+            </p>
+            <p
+              style="
+                color: var(--text-sub);
+                line-height: 1.75;
+                margin-top: 0.9rem;
+                font-size: 0.95rem;
+              "
+            >
+              Grâce à notre équipe basée en Chine, CTN offre une solution
+              économique, sécurisée et transparente. Le client indique le
+              produit souhaité, reçoit un devis sous 24h, paie et reçoit sa
+              marchandise en toute tranquillité.
+            </p>
+            <div class="about-values">
+              <div class="av-card">
+                <span class="av-card-icon">🔒</span>
+                <div>
+                  <div class="av-card-title">Sécurisé</div>
+                  <div class="av-card-sub">Transactions protégées</div>
+                </div>
+              </div>
+              <div class="av-card">
+                <span class="av-card-icon">💡</span>
+                <div>
+                  <div class="av-card-title">Transparent</div>
+                  <div class="av-card-sub">Devis clairs et détaillés</div>
+                </div>
+              </div>
+              <div class="av-card">
+                <span class="av-card-icon">⚡</span>
+                <div>
+                  <div class="av-card-title">Rapide</div>
+                  <div class="av-card-sub">Réponse sous 24h</div>
+                </div>
+              </div>
+              <div class="av-card">
+                <span class="av-card-icon">🤝</span>
+                <div>
+                  <div class="av-card-title">Fiable</div>
+                  <div class="av-card-sub">Équipe en Chine 7j/7</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="sec">
+      <div class="sec-inner">
+        <div class="sec-label">Nos services</div>
+        <h2 class="sec-title">
+          Tout ce dont vous avez besoin<br />pour
+          <span class="blue">importer sereinement</span>
+        </h2>
+        <p class="sec-sub">
+          De la recherche du fournisseur à la livraison chez vous, CTN s'occupe
+          de tout.
+        </p>
+        <div class="services-grid">
+          <div class="svc-card">
+            <div class="svc-icon">🔍</div>
+            <div class="svc-title">Recherche de Fournisseurs</div>
+            <p class="svc-desc">
+              Notre équipe identifie et vérifie les meilleurs fournisseurs selon
+              vos critères qualité et budget.
+            </p>
+            <span class="svc-pill">Vérification incluse</span>
+          </div>
+          <div class="svc-card">
+            <div class="svc-icon">🛒</div>
+            <div class="svc-title">Achat & Négociation</div>
+            <p class="svc-desc">
+              Nous négocions les meilleurs prix en votre nom grâce à notre
+              connaissance du marché chinois.
+            </p>
+            <span class="svc-pill">Prix optimisés</span>
+          </div>
+          <div class="svc-card">
+            <div class="svc-icon">✅</div>
+            <div class="svc-title">Contrôle Qualité</div>
+            <p class="svc-desc">
+              Chaque commande est inspectée sur place avant expédition pour
+              garantir la conformité.
+            </p>
+            <span class="svc-pill">Inspection physique</span>
+          </div>
+          <div class="svc-card">
+            <div class="svc-icon">📦</div>
+            <div class="svc-title">Emballage & Expédition</div>
+            <p class="svc-desc">
+              Nous gérons l'emballage professionnel et l'expédition maritime,
+              aérienne ou express.
+            </p>
+            <span class="svc-pill">Multi-modes</span>
+          </div>
+          <div class="svc-card">
+            <div class="svc-icon">🚢</div>
+            <div class="svc-title">Dédouanement & Livraison</div>
+            <p class="svc-desc">
+              Formalités douanières gérées et livraison directe dans votre pays
+              de destination.
+            </p>
+            <span class="svc-pill">Porte-à-porte</span>
+          </div>
+          <div class="svc-card">
+            <div class="svc-icon">📊</div>
+            <div class="svc-title">Suivi en Temps Réel</div>
+            <p class="svc-desc">
+              Mises à jour régulières pour suivre l'avancement de votre commande
+              à chaque étape.
+            </p>
+            <span class="svc-pill">Transparent</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESSUS -->
+    <section id="process">
+      <div class="process-inner">
+        <div class="sec-label">Notre processus</div>
+        <h2 class="sec-title">
+          Commander en Chine n'a jamais<br />été aussi
+          <span style="color: var(--orange)">simple</span>
+        </h2>
+        <p class="sec-sub">
+          4 étapes suffisent pour recevoir votre marchandise depuis la Chine.
+        </p>
+        <div class="process-grid">
+          <div class="proc-step">
+            <div class="proc-num">1</div>
+            <div class="proc-title">Envoyez votre demande</div>
+            <p class="proc-desc">
+              Décrivez le produit via notre formulaire ou WhatsApp. Photos,
+              références, quantités.
+            </p>
+          </div>
+          <div class="proc-step">
+            <div class="proc-num">2</div>
+            <div class="proc-title">Recevez votre devis</div>
+            <p class="proc-desc">
+              Sous 24h : prix unitaire, frais de port, délais et conditions
+              détaillées.
+            </p>
+          </div>
+          <div class="proc-step">
+            <div class="proc-num">3</div>
+            <div class="proc-title">Validez & Payez</div>
+            <p class="proc-desc">
+              Acceptez le devis et payez. Notre équipe prend en charge votre
+              commande immédiatement.
+            </p>
+          </div>
+          <div class="proc-step">
+            <div class="proc-num">4</div>
+            <div class="proc-title">Recevez & Profitez</div>
+            <p class="proc-desc">
+              Livraison directe à votre adresse, prête à être revendue ou
+              utilisée.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUITS -->
+    <section id="produits" class="sec">
+      <div class="sec-inner">
+        <div class="sec-label">Nos catégories</div>
+        <h2 class="sec-title">
+          On vous source <span class="blue">tout type</span><br />de produit
+          depuis la Chine
+        </h2>
+        <p class="sec-sub">
+          Peu importe votre secteur, nous trouvons vos articles au meilleur
+          rapport qualité-prix.
+        </p>
+        <div class="cats">
+          <button class="cat-btn active" onclick="filterProd('tous', this)">
+            Tous
+          </button>
+          <button class="cat-btn" onclick="filterProd('electronique', this)">
+            Électronique
+          </button>
+          <button class="cat-btn" onclick="filterProd('mode', this)">
+            Mode & Textile
+          </button>
+          <button class="cat-btn" onclick="filterProd('maison', this)">
+            Maison & Déco
+          </button>
+          <button class="cat-btn" onclick="filterProd('cosmetique', this)">
+            Cosmétique
+          </button>
+          <button class="cat-btn" onclick="filterProd('jouets', this)">
+            Jouets
+          </button>
+          <button class="cat-btn" onclick="filterProd('industrie', this)">
+            Industrie
+          </button>
+        </div>
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+    </section>
+
+    <!-- AVANTAGES -->
+    <section id="avantages" class="sec">
+      <div class="sec-inner">
+        <div class="sec-label">Pourquoi CTN</div>
+        <h2 class="sec-title">
+          Les raisons de nous<br />faire <span class="blue">confiance</span>
+        </h2>
+        <div class="av-grid">
+          <div class="av-item">
+            <div class="av-item-icon">🏭</div>
+            <div>
+              <div class="av-item-title">Équipe basée en Chine</div>
+              <p class="av-item-desc">
+                Notre équipe est physiquement présente pour négocier, inspecter
+                et superviser chaque commande.
+              </p>
+            </div>
+          </div>
+          <div class="av-item">
+            <div class="av-item-icon">💰</div>
+            <div>
+              <div class="av-item-title">Prix compétitifs garantis</div>
+              <p class="av-item-desc">
+                Accès direct aux fabricants et grossistes. Nous négocions les
+                meilleurs tarifs sans intermédiaire inutile.
+              </p>
+            </div>
+          </div>
+          <div class="av-item">
+            <div class="av-item-icon">🛡️</div>
+            <div>
+              <div class="av-item-title">Zéro risque pour l'acheteur</div>
+              <p class="av-item-desc">
+                Inspection qualité avant expédition. Si le produit ne correspond
+                pas, nous gérons avec le fournisseur.
+              </p>
+            </div>
+          </div>
+          <div class="av-item">
+            <div class="av-item-icon">🌍</div>
+            <div>
+              <div class="av-item-title">Expertise du marché africain</div>
+              <p class="av-item-desc">
+                Nous connaissons les réglementations douanières et les besoins
+                des revendeurs pour chaque pays ciblé.
+              </p>
+            </div>
+          </div>
+          <div class="av-item">
+            <div class="av-item-icon">📱</div>
+            <div>
+              <div class="av-item-title">Communication simplifiée</div>
+              <p class="av-item-desc">
+                WhatsApp, email, téléphone — disponibles dans votre langue avec
+                des mises à jour régulières.
+              </p>
+            </div>
+          </div>
+          <div class="av-item">
+            <div class="av-item-icon">📈</div>
+            <div>
+              <div class="av-item-title">Idéal pour les revendeurs</div>
+              <p class="av-item-desc">
+                Petit revendeur ou grande entreprise, CTN s'adapte à votre
+                volume et besoins spécifiques.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="contact-grid">
+        <div>
+          <div class="sec-label">Contactez-nous</div>
+          <h2 class="sec-title">
+            Prêt à importer<br />depuis la <span class="blue">Chine ?</span>
+          </h2>
+          <p class="sec-sub">
+            Décrivez votre besoin et recevez un devis sous 24h. Gratuit et sans
+            engagement.
+          </p>
+          <div class="contact-infos">
+            <div class="ci">
+              <div class="ci-ic">📍</div>
+              <div>
+                <div class="ci-lbl">LOCALISATION</div>
+                <div class="ci-val">Cotonou, Bénin — Opérations en Chine</div>
+              </div>
+            </div>
+            <div class="ci">
+              <div class="ci-ic">📱</div>
+              <div>
+                <div class="ci-lbl">WHATSAPP / TÉLÉPHONE</div>
+                <a href="https://wa.me/22952454270" target="_blank"
+                  ><div class="ci-val">+229 01 52 45 42 70</div></a
+                >
+              </div>
+            </div>
+            <div class="ci">
+              <div class="ci-ic">✉️</div>
+              <div>
+                <div class="ci-lbl">EMAIL</div>
+                <a
+                  href="mailto:mariejuliendahsekpo@gmail.com?subject=Demande%20d'information"
+                  target="_blank"
+                  ><div class="ci-val">mariejuliendahsekpo@gmail.com</div></a
+                >
+              </div>
+            </div>
+            <div class="ci">
+              <div class="ci-ic">⏰</div>
+              <div>
+                <div class="ci-lbl">DÉLAI DE RÉPONSE</div>
+                <div class="ci-val">Devis sous 24h — 7j/7</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-form">
+          <div class="cf-title">Demander un devis gratuit</div>
+          <div class="form-row">
+            <div class="fg">
+              <label>Prénom *</label>
+              <input type="text" placeholder="Jean" id="fname" />
+            </div>
+            <div class="fg">
+              <label>Nom *</label>
+              <input type="text" placeholder="KRAGUE" id="lname" />
+            </div>
+          </div>
+          <div class="fg">
+            <label>WhatsApp / Téléphone *</label>
+            <input type="tel" placeholder="+229 XX XX XX XX" id="phone" />
+          </div>
+          <div class="fg">
+            <label>Pays de livraison *</label>
+            <select id="country">
+              <option value="">Sélectionnez votre pays</option>
+              <option>Bénin</option>
+              <option>Nigeria</option>
+              <option>Côte d'Ivoire</option>
+              <option>Sénégal</option>
+              <option>Togo</option>
+              <option>Ghana</option>
+              <option>Cameroun</option>
+              <option>Autre</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>Produit(s) souhaité(s) *</label>
+            <textarea
+              placeholder="Ex: 200 paires de chaussures femme taille 37-42, coloris noir et beige, qualité mi-gamme..."
+              id="product"
+            ></textarea>
+          </div>
+          <button class="btn-send" onclick="handleSubmit()">
+            Envoyer ma demande
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+            >
+              <path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-inner">
+        <div>
+          <div class="footer-logo">CTN<span>.</span></div>
+          <div class="footer-copy">
+            © 2025 China Trade Network. Tous droits réservés.
+          </div>
+        </div>
+        <div class="footer-slogan">🇨🇳 La Chine à votre porte 🌍</div>
+        <div class="footer-links">
+          <a href="#apropos">À propos</a>
+          <a href="#services">Services</a>
+          <a href="#produits">Produits</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+    <div id="toast">✅ Demande envoyée ! Nous répondons sous 24h.</div>
+
+    <script>
+      window.addEventListener("scroll", () => {
+        document
+          .getElementById("navbar")
+          .classList.toggle("scrolled", window.scrollY > 30);
+      });
+
+      function toggleMenu() {
+        document.getElementById("mobileMenu").classList.toggle("open");
+      }
+
+        const products = [
+        { name: "Smartphones & Accessoires", cat: "electronique", img: "images/e1.jpg", tag: "High demand" },
+        { name: "Écouteurs & Audio",          cat: "electronique", img: "images/e2.webp",   tag: "Populaire" },
+        { name: "Montres connectées",         cat: "electronique", img: "images/mc.avif",       tag: "Tendance" },
+        { name: "Vêtements Femme",            cat: "mode",         img: "images/vt.jpeg",    tag: "Best seller" },
+        { name: "Chaussures Sport",           cat: "mode",         img: "images/c.avif",   tag: "Populaire" },
+        { name: "Sacs & Maroquinerie",        cat: "mode",         img: "images/sac2.jpg",          tag: "Tendance" },
+        { name: "Mobilier & Déco",            cat: "maison",       img: "images/m3.avif",     tag: "Large choix" },
+        { name: "Ustensiles Cuisine",         cat: "maison",       img: "images/cu.jpg",      tag: "Populaire" },
+        { name: "Luminaires LED",             cat: "maison",       img: "images/e3.webp",    tag: "Économique" },
+        { name: "Perruques & Extensions",     cat: "cosmetique",   img: "images/p.avif",     tag: "High demand" },
+        { name: "Produits de soin",           cat: "cosmetique",   img: "images/c4.avif",         tag: "Populaire" },
+        { name: "Parfums & Cosmétiques",      cat: "cosmetique",   img: "images/c3.webp",       tag: "Tendance" },
+        { name: "Jouets Éducatifs",           cat: "jouets",       img: "images/j5.jpeg",       tag: "Populaire" },
+        { name: "Jeux de société",            cat: "jouets",       img: "images/j1.webp",         tag: "Famille" },
+        { name: "Outils & Équipements",       cat: "industrie",    img: "images/1.jpeg",       tag: "Pro" },
+        { name: "Matériel Électrique",        cat: "industrie",    img: "images/5.jpeg",   tag: "Industrie" },
+        ];
+      function renderProducts(filter = "tous") {
+        const grid = document.getElementById("productsGrid");
+        const filtered = filter === "tous" ? products : products.filter((p) => p.cat === filter);
+        grid.innerHTML = filtered
+          .map(
+            (p) => `
+          <div class="prod-card">
+            <div class="prod-img"><img src="${p.img}" alt="${p.name}"></div>
+            <div class="prod-body">
+              <div class="prod-name">${p.name}</div>
+              <span class="prod-tag">${p.tag}</span>
+            </div>
+          </div>
+        `
+          )
+          .join("");
+      }
+
+      function filterProd(cat, btn) {
+        document.querySelectorAll(".cat-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderProducts(cat);
+      }
+
+      renderProducts();
+
+      async function handleSubmit() {
+        const fname = document.getElementById("fname").value.trim();
+        const lname = document.getElementById("lname").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+        const country = document.getElementById("country").value;
+        const product = document.getElementById("product").value.trim();
+
+        if (!fname || !phone || !product) {
+          alert("Veuillez remplir au minimum : prénom, téléphone et produit souhaité.");
+          return;
+        }
+
+        const btn = document.querySelector(".btn-send");
+        btn.disabled = true;
+        btn.innerHTML = "Envoi en cours... ⏳";
+
+        const templateParams = {
+          from_name: fname + " " + lname,
+          phone: phone,
+          country: country || "Non précisé",
+          message: product,
+        };
+
+        emailjs
+          .send("service_ye02drf", "template_hp548oz", templateParams)
+          .then(() => {
+            const toast = document.getElementById("toast");
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 4000);
+
+            ["fname", "lname", "phone", "country", "product"].forEach((id) => {
+              const el = document.getElementById(id);
+              if (el) el.value = "";
+            });
+
+            btn.disabled = false;
+            btn.innerHTML =
+              'Envoyer ma demande <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>';
+          })
+          .catch((error) => {
+            alert("Une erreur est survenue. Veuillez réessayer ou nous contacter sur WhatsApp.");
+            console.error("EmailJS error:", error);
+
+            btn.disabled = false;
+            btn.innerHTML =
+              'Envoyer ma demande <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>';
+          });
+      }
+
+      document.querySelectorAll('a[href^="#"]').forEach((a) => {
+        a.addEventListener("click", (e) => {
+          const target = document.querySelector(a.getAttribute("href"));
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
